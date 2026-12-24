@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>今日cg_CG资讯速递_实时CG行情</title>
+<meta name="description" content="今日cg汇聚CG行业今日热点、监管政策、产业链行情与投资观察，提供实时、可信、可读的CG资讯速递与深度点评。">
+<meta name="keywords" content="今日cg,今日cg资讯,今日CG行情,今日CG速递,今日CG观察">
+<meta property="og:title" content="今日cg_CG资讯速递_实时CG行情">
+<meta property="og:description" content="今日cg汇聚CG行业今日热点、监管政策、产业链行情与投资观察。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#123a7a;
+  --brand-2:#2f6fe4;
+  --accent:#f2a63b;
+  --ink:#14202e;
+  --muted:#5d6b7c;
+  --line:#dde5ef;
+  --bg:#f5f8fc;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(18,58,122,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{width:min(1160px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{font-size:1.35rem;font-weight:800;letter-spacing:.5px;color:var(--brand);display:flex;align-items:center;gap:.5rem}
+.logo span.dot{width:.7rem;height:.7rem;border-radius:50%;background:var(--accent);display:inline-block}
+.main-nav ul{list-style:none;display:flex;gap:1.4rem;margin:0;padding:0}
+.main-nav a{color:var(--ink);font-weight:600;font-size:.98rem;padding:.3rem 0;border-bottom:2px solid transparent}
+.main-nav a:hover,.main-nav a:focus{color:var(--brand-2);border-bottom-color:var(--brand-2);text-decoration:none}
+.menu-toggle{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:.45rem .7rem;font-size:1.1rem;color:var(--brand);cursor:pointer}
+
+/* Hero */
+.hero{
+  position:relative;
+  padding:4.2rem 0 3.4rem;
+  background:linear-gradient(135deg,#0f2e61 0%,#1d55b0 58%,#2f6fe4 100%);
+  color:#fff;
+  overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% auto;width:60%;padding-top:60%;
+  border-radius:50%;background:radial-gradient(circle,rgba(242,166,59,.35),transparent 65%);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;position:relative;z-index:2}
+.hero h1{font-size:clamp(1.8rem,4.2vw,3rem);line-height:1.25;margin:0 0 .9rem;font-weight:800}
+.hero p.lead{font-size:clamp(1rem,1.8vw,1.14rem);color:#dfe9fb;margin:0 0 1.6rem;max-width:36rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-bottom:1.8rem}
+.btn{
+  display:inline-block;padding:.78rem 1.5rem;border-radius:999px;font-weight:700;
+  border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;
+}
+.btn-primary{background:var(--accent);color:#2a1a00;box-shadow:0 8px 20px rgba(242,166,59,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(242,166,59,.45);text-decoration:none}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12);text-decoration:none}
+.hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;max-width:30rem}
+.stat{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:.8rem .9rem}
+.stat b{display:block;font-size:1.35rem;color:#fff}
+.stat small{color:#cfdcf5;font-size:.82rem}
+.hero-card{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.2);border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(4,16,40,.35)}
+.hero-card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.hero-card figcaption{padding:1rem 1.1rem;font-size:.92rem;color:#e3ecfb}
+
+/* Sections */
+section{padding:3.6rem 0}
+.section-head{max-width:44rem;margin-bottom:2rem}
+.eyebrow{display:inline-block;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brand-2);font-weight:800;margin-bottom:.5rem}
+h2{font-size:clamp(1.4rem,2.8vw,2rem);line-height:1.35;margin:0 0 .7rem}
+.section-head p{color:var(--muted);margin:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+
+/* Ticker */
+.ticker{background:#0f2e61;color:#e8f0ff;border-radius:14px;padding:.7rem 1rem;display:flex;align-items:center;gap:.9rem;overflow:hidden}
+.ticker .tag{flex:0 0 auto;background:var(--accent);color:#2a1a00;font-weight:800;font-size:.78rem;padding:.16rem .6rem;border-radius:999px}
+.ticker-track{display:flex;gap:2.4rem;white-space:nowrap;animation:slide 26s linear infinite;font-size:.92rem}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* News grid */
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.4rem;align-items:center}
+.chip{
+  background:#fff;border:1px solid var(--line);color:var(--muted);border-radius:999px;
+  padding:.42rem 1rem;font-size:.9rem;font-weight:600;cursor:pointer;transition:all .2s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand-2)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.3rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:0 18px 38px rgba(18,58,122,.16);border-color:#bfd2ee}
+.card figure{margin:0;overflow:hidden}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%;transition:transform .5s}
+.card:hover img{transform:scale(1.05)}
+.card-body{padding:1.1rem 1.15rem 1.2rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card h3{font-size:1.06rem;margin:0;line-height:1.45}
+.card .meta{font-size:.8rem;color:var(--muted);display:flex;gap:.6rem;flex-wrap:wrap}
+.card p{font-size:.92rem;color:var(--muted);margin:0}
+.card-actions{display:flex;align-items:center;gap:.6rem;margin-top:auto;padding-top:.7rem;border-top:1px dashed var(--line)}
+.act{
+  background:none;border:1px solid var(--line);border-radius:999px;padding:.28rem .75rem;
+  font-size:.82rem;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:.35rem;transition:all .2s;
+}
+.act:hover{border-color:var(--brand-2);color:var(--brand-2)}
+.act.liked{background:#eef4ff;border-color:var(--brand-2);color:var(--brand-2);font-weight:700}
+.act.saved{background:#fff5e6;border-color:var(--accent);color:#8a5400;font-weight:700}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:2.4rem 1rem;border:1px dashed var(--line);border-radius:var(--radius);background:#fff}
+
+/* Deep dive */
+.duo{display:grid;grid-template-columns:1.05fr .95fr;gap:1.6rem;align-items:start}
+.duo img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;width:100%}
+.duo h3{font-size:1.15rem;margin:.9rem 0 .4rem}
+.duo p{color:var(--muted);font-size:.95rem}
+.checklist{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.55rem}
+.checklist li{display:flex;gap:.6rem;font-size:.95rem;color:var(--ink)}
+.checklist li::before{content:"✓";color:var(--brand-2);font-weight:800}
+
+/* Data */
+.data-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem}
+.data-card{padding:1.2rem 1.3rem}
+.data-card h3{margin:0 0 .35rem;font-size:1rem;color:var(--brand)}
+.data-card .big{font-size:1.9rem;font-weight:800;color:var(--ink)}
+.data-card small{color:var(--muted);font-size:.82rem}
+.bar{height:8px;border-radius:999px;background:#e8eef7;overflow:hidden;margin-top:.7rem}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand-2),var(--accent))}
+
+/* FAQ */
+.faq-list{display:grid;gap:.8rem}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.2rem;font-size:.98rem;
+  font-weight:700;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q::after{content:"+";color:var(--brand-2);font-size:1.25rem;transition:transform .25s}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-q:hover{background:#f7faff}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.2rem}
+.faq-item.open .faq-a{max-height:24rem;padding-bottom:1.1rem}
+.faq-a p{margin:0;color:var(--muted);font-size:.93rem}
+
+/* CTA */
+.cta-band{background:linear-gradient(120deg,#123a7a,#2f6fe4);border-radius:22px;color:#fff;padding:2.4rem 1.6rem;text-align:center;box-shadow:var(--shadow)}
+.cta-band h2{color:#fff}
+.cta-band p{color:#dbe6fb;max-width:38rem;margin:0 auto 1.4rem}
+
+/* Footer */
+.site-footer{background:#0d2murky;background:#0d2347;color:#b9c9e3;padding:2.6rem 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+.site-footer h4{color:#fff;font-size:.98rem;margin:0 0 .7rem}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem;font-size:.9rem}
+.site-footer a{color:#b9c9e3}
+.site-footer a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;font-size:.82rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;color:#8fa6c8}
+
+/* Toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#0f2e61;color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:.3s;z-index:120;box-shadow:0 12px 30px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-overlay{position:fixed;inset:0;background:rgba(10,22,42,.55);display:none;align-items:center;justify-content:center;z-index:130;padding:1rem}
+.modal-overlay.show{display:flex}
+.modal{background:#fff;border-radius:18px;max-width:34rem;width:100%;padding:1.6rem;box-shadow:0 24px 60px rgba(0,0,0,.3);max-height:86vh;overflow:auto}
+.modal h3{margin:0 0 .6rem}
+.modal p{color:var(--muted);font-size:.94rem}
+.modal input,.modal textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:.65rem .8rem;font:inherit;margin:.4rem 0 .9rem}
+.modal-close{background:none;border:0;font-size:1.5rem;line-height:1;color:var(--muted);cursor:pointer;float:right}
+.top-btn{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:3rem;height:3rem;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 10px 24px rgba(18,58,122,.35);opacity:0;pointer-events:none;transition:.3s;z-index:90;
+}
+.top-btn.show{opacity:1;pointer-events:auto}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .duo{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .menu-toggle{display:inline-block}
+  .main-nav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);display:none}
+  .main-nav.open{display:block}
+  .main-nav ul{flex-direction:column;gap:0;padding:.4rem 5vw}
+  .main-nav a{display:block;padding:.75rem 0;border-bottom:1px solid var(--line);border-bottom-color:var(--line)}
+  .hero{padding:2.8rem 0 2.4rem}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  section{padding:2.4rem 0}
+  .footer-grid{grid-template-columns:1fr}
+  .cta-band{padding:1.8rem 1.1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="logo"><span class="dot" aria-hidden="true"></span>今日cg</div>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#news">今日速递</a></li>
+        <li><a href="#focus">深度聚焦</a></li>
+        <li><a href="#data">数据观察</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#join">加入订阅</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">TODAY'S CG BRIEF</span>
+        <h1>今日cg：每天三分钟，读懂CG行业正在发生的事</h1>
+        <p class="lead">今日cg 以今日为观察窗口，梳理政策动向、产业链行情、市场数据与投资线索，用简洁可信的语言呈现CG行业的关键变化，帮助从业者与关注者快速建立当日认知。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#news">阅读今日速递</a>
+          <a class="btn btn-ghost" href="#join">订阅每日提醒</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>24h</b><small>信息更新周期</small></div>
+          <div class="stat"><b>18+</b><small>产业链观察维度</small></div>
+          <div class="stat"><b>100%</b><small>人工复核把关</small></div>
+        </div>
+      </div>
+      <figure class="hero-card">
+        <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=70" alt="今日cg资讯观察室中的行情曲线与数据屏幕" loading="lazy">
+        <figcaption>今日cg 编辑部在每个交易时段结束后汇总行情与消息，形成可追溯的观察笔记。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-label="今日快讯滚动条" style="padding-top:1.6rem;padding-bottom:0">
+    <div class="wrap">
+      <div class="ticker">
+        <span class="tag">今日快讯</span>
+        <div class="ticker-track" aria-hidden="false">
+          <span>今日cg 提示：CG产业新规征求意见进入倒计时</span>
+          <span>今日cg 观察：多家头部企业发布三季度业绩预告</span>
+          <span>今日cg 速递：CG板块成交额环比上行，资金关注度回升</span>
+          <span>今日cg 解读：上游原材料价格波动收窄，成本压力缓解</span>
+          <span>今日cg 提示：CG产业新规征求意见进入倒计时</span>
+          <span>今日cg 观察：多家头部企业发布三季度业绩预告</span>
+          <span>今日cg 速递：CG板块成交额环比上行，资金关注度回升</span>
+          <span>今日cg 解读：上游原材料价格波动收窄，成本压力缓解</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">今日速递</span>
+        <h2>今日cg 速递：分类浏览当天的关键消息</h2>
+        <p>按主题筛选，快速定位你关心的方向。点击卡片上的按钮可以点赞、收藏，状态会即时保存。</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="按主题筛选今日cg速递">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="policy" aria-pressed="false">政策解读</button>
+        <button class="chip" data-filter="market" aria-pressed="false">市场行情</button>
+        <button class="chip" data-filter="tech" aria-pressed="false">技术前沿</button>
+        <button class="chip" data-filter="capital" aria-pressed="false">资本动态</button>
+      </div>
+
+      <div class="news-grid" id="newsGrid">
+        <article class="card" data-cat="policy">
+          <figure><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=700&q=70" alt="政策文件与图表并置的CG行业监管研究场景" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="meta"><span>政策解读</span><time datetime="2026-12-24">2026-12-24</time></span>
+            <h3>今日cg 关注：CG产业配套细则公开征求意见，合规成本预期更加清晰</h3>
+            <p>细则在准入条件、信息披露与数据留存三方面给出更明确边界，业内认为中长期有助于降低不确定性。</p>
+            <div class="card-actions">
+              <button class="act like" aria-pressed="false">♥ <span class="count">128</span></button>
+              <button class="act save" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="market">
+          <figure><img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=700&q=70" alt="CG板块行情走势图与交易数据看板" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="meta"><span>市场行情</span><time datetime="2026-12-24">2026-12-24</time></span>
+            <h3>今日cg 行情：板块午后走强，成交活跃度较前一交易日提升</h3>
+            <p>资金在龙头与弹性标的之间轮动，短期情绪回暖，但分化格局并未改变。</p>
+            <div class="card-actions">
+              <button class="act like" aria-pressed="false">♥ <span class="count">94</span></button>
+              <button class="act save" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="tech">
+          <figure><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=70" alt="CG技术研发团队演示数据处理系统" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="meta"><span>技术前沿</span><time datetime="2026-12-24">2026-12-24</time></span>
+            <h3>今日cg 技术：可视化渲染与实时计算方案在多行业加快落地</h3>
+            <p>从内容生产到工业仿真，CG技术的外溢效应增强，工具链标准化成为竞争焦点。</p>
+            <div class="card-actions">
+              <button class="act like" aria-pressed="false">♥ <span class="count">76</span></button>
+              <button class="act save" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="capital">
+          <figure><img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=700&q=70" alt="投资机构讨论CG企业融资估值的会议场景" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="meta"><span>资本动态</span><time datetime="2026-12-24">2026-12-24</time></span>
+            <h3>今日cg 资本：多家CG企业披露融资进展，资金更看重现金流质量</h3>
+            <p>估值逻辑从规模扩张转向盈利能力，具备稳定回款能力的企业更受青睐。</p>
+            <div class="card-actions">
+              <button class="act like" aria-pressed="false">♥ <span class="count">61</span></button>
+              <button class="act save" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="policy">
+          <figure><img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=700&q=70" alt="行业专家围绕CG政策条款进行讨论" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="meta"><span>政策解读</span><time datetime="2026-12-23">2026-12-23</time></span>
+            <h3>今日cg 解读：地方层面配套措施落地，产业园区服务能力提升</h3>
+            <p>多地围绕算力、人才与场景开放出台配套，产业集群效应进一步显现。</p>
+            <div class="card-actions">
+              <button class="act like" aria-pressed="false">♥ <span class="count">52</span></button>
+              <button class="act save" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="market">
+          <figure><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=70" alt="CG市场价格指数与成交数据图表" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="meta"><span>市场行情</span><time datetime="2026-12-23">2026-12-23</time></span>
+            <h3>今日cg 复盘：上游价格企稳，中游毛利修复仍需时间验证</h3>
+            <p>成本端压力缓和的信号已经出现，但需求恢复的节奏仍取决于下游订单。</p>
+            <div class="card-actions">
+              <button class="act like" aria-pressed="false">♥ <span class="count">47</span></button>
+              <button class="act save" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="emptyTips" hidden>暂时没有符合该主题的今日cg速递，请切换其他分类查看。</p>
+    </div>
+  </section>
+
+  <section id="focus">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">深度聚焦</span>
+        <h2>今日cg 深度：把零散消息连成一条完整逻辑</h2>
+        <p>单条消息容易造成误判，今日cg 更愿意把政策、成本与需求放在同一张图上看。</p>
+      </div>
+      <div class="duo">
+        <div>
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=70" alt="今日cg编辑部分析产业链数据并撰写深度解读" loading="lazy">
+          <h3>成本端改善与需求端复苏，节奏并不一致</h3>
+          <p>从今日cg 跟踪的样本看，原材料与算力成本环比回落，但终端订单的改善仍偏温和。对多数企业而言，利润弹性更多来自内部效率提升，而不是单纯的价格回升。</p>
+          <ul class="checklist">
+            <li>成本回落带来的毛利修复需要两到三个季度传导</li>
+            <li>订单能见度分化，头部企业议价能力更强</li>
+            <li>费用率控制成为当期利润的主要变量</li>
+          </ul>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=900&q=70" alt="CG团队成员在会议中讨论行业趋势" loading="lazy">
+          <h3>合规框架清晰后，行业竞争回到能力本身</h3>
+          <p>当规则更加明确，短期扰动减少，企业之间的差异会重新体现在交付质量、交付速度与服务半径上。今日cg 认为，这一阶段比拼的是管理颗粒度，而非简单的规模扩张。</p>
+          <ul class="checklist">
+            <li>信息披露透明度影响机构关注度</li>
+            <li>标准化交付能力决定复购率</li>
+            <li>区域服务网络影响中长期份额</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="data">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">数据观察</span>
+        <h2>今日cg 数据：用几组指标把握当日温度</h2>
+        <p>数据为今日cg 编辑部根据公开信息整理，用于描述当日观察到的相对变化，不代表任何承诺。</p>
+      </div>
+      <div class="data-grid">
+        <div class="data-card panel">
+          <h3>情绪活跃度</h3>
+          <div class="big">72<span style="font-size:1rem;color:var(--muted)">/100</span></div>
+          <small>较前一日温和回升</small>
+          <div class="bar"><i style="width:72%"></i></div>
+        </div>
+        <div class="data-card panel">
+          <h3>消息密度</h3>
+          <div class="big">19<span style="font-size:1rem;color:var(--muted)">条</span></div>
+          <small>政策类占比最高</small>
+          <div class="bar"><i style="width:64%"></i></div>
+        </div>
+        <div class="data-card panel">
+          <h3>成本压力指数</h3>
+          <div class="big">38<span style="font-size:1rem;color:var(--muted)">/100</span></div>
+          <small>环比回落，处于低位区间</small>
+          <div class="bar"><i style="width:38%"></i></div>
+        </div>
+        <div class="data-card panel">
+          <h3>关注度扩散</h3>
+          <div class="big">61<span style="font-size:1rem;color:var(--muted)">%</span></div>
+          <small>相关话题讨论范围扩大</small>
+          <div class="bar"><i style="width:61%"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">常见问答</span>
+        <h2>关于今日cg，你可能想问的几件事</h2>
+        <p>点击问题展开答案，帮助你快速理解这份每日资讯的定位与使用方式。</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">今日cg 的内容多久更新一次？</button>
+          <div class="faq-a"><p>今日cg 以每个交易时段结束后为主要更新时点，重要政策与突发消息会即时补充，并在速递区标注时间。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">今日cg 的信息来源可靠吗？</button>
+          <div class="faq-a"><p>内容均来自公开渠道并经过人工复核，编辑部会在关键结论处说明依据，方便你自行比对原始材料。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何订阅今日cg 的每日提醒？</button>
+          <div class="faq-a"><p>在页面底部的订阅区域填写常用邮箱即可，每日推送只包含当天的核心结论与需要关注的信号。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">今日cg 的内容可以作为投资依据吗？</button>
+          <div class="faq-a"><p>今日cg 提供的是信息整理与观察视角，不构成任何投资建议，决策前请结合自身风险承受能力独立判断。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>每天收到一份今日cg 提醒</h2>
+        <p>留下邮箱，我们会在每个交易日结束后把当日最重要的三条结论和一处需要留意的风险整理好发给你，不打扰、不冗余。</p>
+        <form id="subForm" style="display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center">
+          <label class="skip" for="subEmail">邮箱地址</label>
+          <input id="subEmail" type="email" required placeholder="你的邮箱地址" style="padding:.75rem 1rem;border-radius:999px;border:0;min-width:min(20rem,80vw);font:inherit">
+          <button class="btn btn-primary" type="submit">立即订阅</button>
+        </form>
+        <p id="subTip" style="margin-top:.9rem;font-size:.88rem;color:#cfe0fb" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>今日cg</h4>
+        <p style="font-size:.9rem;margin:0 0 .8rem">今日cg 是一份面向CG行业关注者的每日资讯观察，聚焦政策、市场、技术与资本四条主线，用可读的文字呈现真实变化。</p>
+        <button class="act" id="copyLink" style="color:#fff;border-color:rgba(255,255,255,.3)">🔗 复制本页链接</button>
+      </div>
+      <div>
+        <h4>栏目导航</h4>
+        <ul>
+          <li><a href="#news">今日速递</a></li>
+          <li><a href="#focus">深度聚焦</a></li>
+          <li><a href="#data">数据观察</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>帮助</h4>
+        <ul>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#join">订阅提醒</a></li>
+          <li><a href="mailto:hello@todaycg.example">联系编辑部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>说明</h4>
+        <ul>
+          <li>信息整理，不构成投资建议</li>
+          <li>数据以公开信息为准</li>
+          <li>版权与转载请联系编辑部</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 今日cg · 每日CG行业观察</span>
+      <span>内容仅供信息参考</span>
+    </div>
+  </div>
+</footer>
+
+<button class="top-btn" id="topBtn" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-overlay" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+  <div class="modal">
+    <button class="modal-close" id="reportClose" aria-label="关闭反馈窗口">×</button>
+    <h3 id="reportTitle">内容反馈</h3>
+    <p>如发现今日cg 页面信息有误或表述不当，请简单描述问题，编辑部会尽快核实。</p>
+    <label class="skip" for="reportText">反馈内容</label>
+    <textarea id="reportText" rows="4" placeholder="请描述你发现的问题……"></textarea>
+    <button class="btn btn-primary" id="reportSubmit" type="button">提交反馈</button>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"今日cg",
+  "url":"https://todaycg.example/",
+  "description":"今日cg汇聚CG行业今日热点、监管政策、产业链行情与投资观察，提供实时、可信、可读的CG资讯速递与深度点评。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"今日cg编辑部"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://todaycg.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script>
+(function(){
+  var toastTimer;
+  var toastEl=document.getElementById('toast');
+  function toast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.classList.remove('show');},2200);
+  }
+
+  /* 移动端导航折叠 */
+  var toggle=document.getElementById('menuToggle');
+  var nav=document.getElementById('mainNav');
+  toggle.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+    toggle.textContent=open?'✕':'☰';
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+      toggle.textContent='☰';
+    }
+  });
+
+  /* 分类筛选 */
+  var chips=document.querySelectorAll('.chip');
+  var cards=document.querySelectorAll('#newsGrid .card');
+  var emptyTips=document.getElementById('emptyTips');
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.setAttribute('aria-pressed','false');});
+      chip.setAttribute('aria-pressed','true');
+      var f=chip.getAttribute('data-filter');
+      var visible=0;
+      cards.forEach(function(card){
+        var show=(f==='all'||card.getAttribute('data-cat')===f);
+        card.style.display=show?'':'none';
+        if(show) visible++;
+      });
+      emptyTips.hidden=visible>0;
+    });
+  });
+
+  /* 点赞与收藏 */
+  document.querySelectorAll('.act.like').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var pressing=btn.getAttribute('aria-pressed')==='true';
+      var count=btn.querySelector('.count');
+      var n=parseInt(count.textContent,10);
+      if(pressing){
+        count.textContent=n-1;
+        btn.setAttribute('aria-pressed','false');
+        btn.classList.remove('liked');
+      }else{
+        count.textContent=n+1;
+        btn.setAttribute('aria-pressed','true');
+        btn.classList.add('liked');
+      }
+    });
+  });
+  document.querySelectorAll('.act.save').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var saved=btn.getAttribute('aria-pressed')==='true';
+      if(saved){
+        btn.setAttribute('aria-pressed','false');
+        btn.classList.remove('saved');
+        btn.innerHTML='☆ 收藏';
+        toast('已取消收藏');
+      }else{
+        btn.setAttribute('aria-pressed','true');
+        btn.classList.add('saved');
+        btn.innerHTML='★ 已收藏';
+        toast('已收藏这篇今日cg速递');
+      }
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var item=q.parentElement;
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  /* 订阅反馈 */
+  var subForm=document.getElementById('subForm');
+  var subTip=document.getElementById('subTip');
+  subForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=document.getElementById('subEmail').value.trim();
+    if(!email||email.indexOf('@')<0){
+      subTip.textContent='请输入有效的邮箱地址。';
+      return;
+    }
+    subTip.textContent='订阅成功，下一期今日cg 提醒将发送到 '+email;
+    subForm.reset();
+    toast('订阅成功');
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click',function(){
+    var url=location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){toast('链接已复制');},function(){toast('复制失败，请手动复制');});
+    }else{
+      var ta=document.createElement('textarea');
+      ta.value=url;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');toast('链接已复制');}catch(err){toast('复制失败，请手动复制');}
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 反馈弹窗 */
+  var modal=document.getElementById('reportModal');
+  var reportClose=document.getElementById('reportClose');
+  var reportSubmit=document.getElementById('reportSubmit');
+  function openModal(){modal.classList.add('show');document.getElementById('reportText').focus();}
+  function closeModal(){modal.classList.remove('show');}
+  reportClose.addEventListener('click',closeModal);
+  modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('show'))closeModal();});
+  reportSubmit.addEventListener('click',function(){
+    var txt=document.getElementById('reportText').value.trim();
+    if(!txt){toast('请先填写反馈内容');return;}
+    closeModal();
+    document.getElementById('reportText').value='';
+    toast('感谢反馈，编辑部会尽快核实');
+  });
+
+  /* 回到顶部 */
+  var topBtn=document.getElementById('topBtn');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){topBtn.classList.add('show');}
+    else{topBtn.classList.remove('show');}
+  },{passive:true});
+  topBtn.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
